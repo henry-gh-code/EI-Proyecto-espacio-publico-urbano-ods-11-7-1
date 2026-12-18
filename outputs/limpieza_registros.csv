@@ -1,0 +1,6 @@
+conjunto,registros
+En bruto (data/raw),13135
+Limpio (data/clean/ciudades.csv),13135
+Con disponibilidad válida (SDG1171pct),13049
+Con acceso válido (Pct_Access),8873
+Con ambas medidas válidas,8873

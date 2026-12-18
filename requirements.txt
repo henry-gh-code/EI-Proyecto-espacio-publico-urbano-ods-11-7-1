@@ -1,0 +1,3 @@
+pandas>=3.0
+plotly>=6.0
+kaleido>=1.0  # exportar PNG con Plotly; usa un Chrome instalado (aprobado 2026-12-18)

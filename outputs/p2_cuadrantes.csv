@@ -1,0 +1,5 @@
+cuadrante,n_ciudades,poblacion,pct_ciudades,mediana_disponibilidad_corte,mediana_acceso_corte
+ambas altas,3489,1488530477.9319,39.3215,10.2708,36.7957
+ambas bajas,3488,540148207.3881,39.3103,10.2708,36.7957
+"disponibilidad alta, acceso bajo",948,241512661.3318,10.6841,10.2708,36.7957
+"disponibilidad baja, acceso alto",948,317043267.5854,10.6841,10.2708,36.7957

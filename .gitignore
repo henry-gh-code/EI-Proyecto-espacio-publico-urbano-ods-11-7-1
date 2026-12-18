@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Sistema operativo y editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+
+# Configuración local de Claude Code (no forma parte del proyecto)
+.claude/settings.local.json
+.claude/launch.json
+
+# Copia del CSV original en la raíz: el archivo del proyecto es data/raw/
+/sdgi-11-7-1-urban-public-space-availability-access-2023-table.csv

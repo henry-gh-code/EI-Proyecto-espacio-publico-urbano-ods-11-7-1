@@ -1,0 +1,11 @@
+regla,valores_modificados
+UC_NM_MN 'N/A' -> 'Sin nombre',873
+AREA_PS: -9999 -> NaN,86
+SDG1171pct: -9999 -> NaN,86
+Total_POP: -9999 -> NaN,20
+Access_POP: -9999 -> NaN,4262
+Pct_Access: -9999 -> NaN,4262
+"SDG1171pct: recortado a [0, 100]",5
+"Pct_Access: recortado a [0, 100]",1
+AREA_PS recortado a AREA,5
+Access_POP recortado a Total_POP,1

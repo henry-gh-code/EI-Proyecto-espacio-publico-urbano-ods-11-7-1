@@ -1,0 +1,5 @@
+conjunto,n_con_pequenos,n_sin_pequenos,n_excluidos,mediana_con_pequenos,mediana_sin_pequenos,diferencia
+disponibilidad válida,13049,12674,375,6.7968,6.9163,0.1195
+acceso válido,8873,8780,93,36.7957,36.8258,0.0301
+ambas - disponibilidad,8873,8780,93,10.2708,10.3040,0.0332
+ambas - acceso,8873,8780,93,36.7957,36.8258,0.0301
