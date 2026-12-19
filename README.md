@@ -1,6 +1,6 @@
 # Espacio público urbano en el mundo: ¿cambia la imagen según cómo se mida?
 
-Proyecto de ciencia de datos sobre el indicador ODS 11.7.1 (espacio público urbano), con datos de 2023.
+Proyecto de ciencia de datos sobre el indicador ODS 11.7.1 (espacio público urbano), edición 2023 del dataset (insumos: OpenStreetMap 2022, WorldPop 2020, GHS-UCDB 2015).
 
 ## Pregunta
 
@@ -16,7 +16,9 @@ Está pensado para personas que planifican y gestionan ciudades. El análisis ab
 - **P3:** si el ranking de países cambia según la medida;
 - **P4:** si la imagen depende del tamaño de la ciudad.
 
-**Página publicada:** _enlace pendiente (GitHub Pages)._
+**Página publicada:** https://henry-gh-code.github.io/EI-Proyecto-espacio-publico-urbano-ods-11-7-1/
+
+**Repositorio:** https://github.com/henry-gh-code/EI-Proyecto-espacio-publico-urbano-ods-11-7-1/
 
 ## Fuente y licencia
 
@@ -24,6 +26,7 @@ CIESIN (Columbia University). 2023. *SDG Indicator 11.7.1: Urban Public Space, A
 
 - Versión 2023.00, descargada manualmente desde NASA Earthdata Search con una cuenta gratuita.
 - Licencia de los datos: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Se pueden compartir y adaptar con atribución.
+- `data/clean/` contiene una versión adaptada de los datos: se convierte `-9999` en faltante, se conserva `N/A` como "Sin nombre" y se corrigen errores de redondeo. Los datos originales están sin cambios en `data/raw/`.
 - Documentación oficial: https://sedac.ciesin.columbia.edu/downloads/docs/sdgi/sdgi-2023-release-documentation.pdf (copia local en [`data/documentacion/sdgi-2023-release-documentation.pdf`](data/documentacion/sdgi-2023-release-documentation.pdf); DOI https://doi.org/10.7927/zc4h-hh18, licencia CC BY 4.0).
 
 El detalle de la fuente, el diccionario de variables y las reglas de limpieza están en [`datos.md`](datos.md).
@@ -80,7 +83,8 @@ requirements.txt   dependencias de Python
 ## Limitaciones principales
 
 - El indicador de disponibilidad incluye las calles.
-- Faltan datos de acceso en un tercio de las ciudades, sobre todo pequeñas.
+- Según la documentación oficial, el espacio abierto público incluye también bosques, matorral, pastizales y huertos, y el área de las calles es una estimación hecha con el ancho mediano regional.
+- Faltan datos de acceso en 4 262 de las 13 135 ciudades (32,4 %), sobre todo pequeñas.
 - La identificación de espacios públicos depende de OpenStreetMap, cuya cobertura varía.
 - El indicador no mide la calidad ni la seguridad de los espacios.
 

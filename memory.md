@@ -2,13 +2,13 @@
 
 ## Estado actual
 
-**Etapas Obtener, Limpiar, Analizar y Visualizar: completadas. Publicar: página construida en local (2026-12-18), sin repositorio ni subida.** En pausa para que la persona usuaria revise la página.
+**Las cinco etapas están completadas (Obtener, Limpiar, Analizar, Visualizar y Publicar).** La página está publicada en GitHub Pages: https://henry-gh-code.github.io/EI-Proyecto-espacio-publico-urbano-ods-11-7-1/ (repositorio: https://github.com/henry-gh-code/EI-Proyecto-espacio-publico-urbano-ods-11-7-1/). La persona usuaria creó el repositorio y subió el proyecto con GitHub Desktop, y comprobó la URL pública en una ventana de incógnito el 18/12/2026.
 
-- Estructura creada: `data/raw/`, `data/clean/`, `analysis/`, `outputs/`, `docs/` (vacía), `requirements.txt`.
-- CSV original copiado sin cambios a `data/raw/`. El original sigue en la raíz del proyecto.
+- Estructura: `data/raw/`, `data/clean/`, `data/documentacion/`, `analysis/`, `outputs/`, `docs/` (`index.html`, `assets/plotly.min.js`, `.nojekyll`), `README.md`, `requirements.txt`.
+- CSV original copiado sin cambios a `data/raw/`. La copia de la raíz del proyecto sigue en la carpeta local, pero `.gitignore` la excluye del repositorio.
 - Datos limpios en `data/clean/ciudades.csv` (13 135 filas, 16 columnas: las 13 originales más `tiene_disponibilidad`, `tiene_acceso` y `tiene_ambas`).
-- Entorno: Python 3.15.2, pandas 3.1.1, Plotly 7.2.0 (instalado el 2026-12-18 con `requirements.txt`). Node.js 26.15.1 y Git 2.56.1 instalados; Git todavía no se ha inicializado en la carpeta.
-- Todavía no hay `README.md`.
+- Entorno: Python 3.15.2, pandas 3.1.1, Plotly 7.2.0 (instalado el 2026-12-18 con `requirements.txt`). Node.js 26.15.1 y Git 2.56.1 instalados. La carpeta es un repositorio Git (creado por la persona usuaria con GitHub Desktop), con remoto `origin` en GitHub.
+- Después de la primera subida (commit "Primera versión del proyecto") se modificaron `README.md`, `especificacion.md` y `memory.md` (URL pública, insumos, limitaciones y verificación). Para que aparezcan en GitHub, la persona usuaria debe subirlos con GitHub Desktop.
 
 **Cómo reproducir:**
 
@@ -82,18 +82,18 @@ Salidas de la limpieza: `outputs/limpieza_registros.csv` y `outputs/limpieza_cam
 | Visualizar | Cifras leídas de `data/clean/` y `outputs/`, no escritas a mano | Todas las cifras de títulos, subtítulos y anotaciones vienen de los CSV | OK |
 
 | Publicar | `docs/index.html` generado por `05_pagina.py` | 0,9 MB; los 4 gráficos se dibujan; sin errores en la consola del navegador | OK |
-| Publicar | Cifras del texto leídas de los CSV | Todas desde `data/clean/` y `outputs/`. El script comprueba con `assert` las dos afirmaciones de tendencia: que las medianas de P4 crecen con el tamaño y que la mediana de P1 sube en las ciudades con ambas medidas | OK |
+| Publicar | Cifras del texto leídas de los CSV | Todas desde `data/clean/` y `outputs/`. El script comprueba con `assert` las dos afirmaciones de tendencia: que las medianas de P4 crecen con el tamaño y que la mediana de P1 sube en las ciudades con ambas medidas. Además, la persona usuaria comprobó las cifras de la página contra el CSV original con apoyo de Claude en una conversación de chat aparte (distinta de Claude Code), el 18/12/2026: todas coincidieron. La persona usuaria revisó la página publicada | OK (verificado por la persona usuaria) |
 | Publicar | Sin recursos externos | Ningún `src` externo; Plotly.js local en `docs/assets/`. Solo hay enlaces (`href`) al DOI y a la licencia | OK |
 | Publicar | Celular (375 px) | La página no se desborda; cada gráfico se desliza dentro de su recuadro y tiene una tabla de datos desplegable | OK |
 | Publicar | Sin datos personales | Búsqueda de correo y rutas personales en todos los archivos del proyecto: 0 coincidencias | OK |
 | Publicar | Cambios desde la documentación oficial (2026-12-18) | Cabecera "Edición 2023"; insumos en la sección de fuente; 4 limitaciones nuevas o ampliadas; texto de P3 con 84 = 82 + 2 y 11 países con 10 a 13 ciudades. Cada dato tomado del PDF lleva su página. Los números de P3 se calculan en `05_pagina.py` con `assert` (84 = 82 + 2 = 182 − 98). Página revisada en el navegador: 4 gráficos, 0 errores de consola | OK |
 | Publicar | Códigos de error de la documentación en el CSV | `-9997`: 0; `-9998`: 0; otros negativos distintos de `-9999`: 0 | OK |
 | Publicar | Cobertura declarada en la documentación (8 873 centros urbanos en 180 países, pp. 3 y 17) | Coincide con las ciudades con ambas medidas: 8 873 en 180 países | OK |
-| Publicar | La página carga en la URL pública | — | Pendiente: subida a cargo de la persona usuaria |
+| Publicar | La página carga en la URL pública | https://henry-gh-code.github.io/EI-Proyecto-espacio-publico-urbano-ods-11-7-1/ carga; comprobado por la persona usuaria en una ventana de incógnito el 18/12/2026 | OK (verificado por la persona usuaria) |
 
-Pendiente: revisión de la página por la persona usuaria; publicación en GitHub Pages a cargo de la persona usuaria.
+Publicación en GitHub Pages hecha por la persona usuaria (rama `main`, carpeta `/docs`) y comprobada por ella en la URL pública el 18/12/2026.
 
-**Decisiones de construcción de la página (tomadas por la IA, pendientes de revisión):**
+**Decisiones de construcción de la página (tomadas por la IA; la página con estas decisiones fue publicada por la persona usuaria):**
 - Los gráficos se insertan en la página a partir de los HTML de `outputs/`, quitando la referencia a Plotly.js en internet (`cdn.plot.ly`); Plotly.js se copia desde el paquete `plotly` instalado. Los HTML de `outputs/` siguen cargando Plotly.js desde internet si se abren sueltos.
 - Los gráficos mantienen su ancho de 1 200 px. En pantallas angostas se deslizan en horizontal; cada uno tiene una tabla desplegable con sus datos.
 - `.gitignore` excluye la copia del CSV en la raíz (el archivo del proyecto es `data/raw/`), `.claude/settings.local.json` y `.claude/launch.json` (servidor local de vista previa). La skill en `.claude/skills/` sí se incluye.
@@ -156,11 +156,9 @@ Todas las cifras salen de `analysis/03_analizar.py` y están en `outputs/`.
 - La documentación oficial en PDF está en `data/documentacion/sdgi-2023-release-documentation.pdf` (movida desde la raíz del proyecto el 2026-12-18, a pedido de la persona usuaria).
 ## Próximo paso
 
-**Revisión de la persona usuaria** de `docs/index.html`, `README.md` y `.gitignore`.
+Subir con GitHub Desktop los cambios de `README.md`, `especificacion.md` y `memory.md` hechos después de la primera subida (a cargo de la persona usuaria).
 
-Después: la persona usuaria crea el repositorio en GitHub, sube el proyecto con GitHub Desktop y activa GitHub Pages (rama `main`, carpeta `/docs`). Luego se agrega la URL pública al `README.md` y se comprueba que la página carga.
-
-**Cómo comprobarlo**: la URL pública muestra la página con los 4 gráficos, y la comprobación se hace por separado de la del repositorio.
+**Cómo comprobarlo**: en el repositorio de GitHub, el README muestra la URL de la página y del repositorio, y la cifra de 4 262 ciudades sin dato de acceso; la página pública sigue cargando con los 4 gráficos.
 
 ## Registro de IA
 
@@ -183,3 +181,6 @@ Después: la persona usuaria crea el repositorio en GitHub, sube el proyecto con
 | 2026-12-18 | Construir la página (sin repositorio ni subida), README.md y .gitignore | `05_pagina.py`, `docs/index.html`, `README.md` y `.gitignore` creados. La IA quitó la carga de Plotly.js desde internet y usó la copia local del paquete Plotly. Suavizó una frase de la sección de ética ("y no necesariamente a la gestión local") | Página revisada en el navegador integrado en escritorio y en celular (375 px); 0 errores de consola; búsqueda de datos personales sin coincidencias |
 | 2026-12-18 | Leer la documentación oficial (PDF de 24 páginas) y aplicar 5 cambios citando páginas: cabecera, insumos, limitaciones, texto de P3 y diccionario de `datos.md` | Aplicados en `05_pagina.py` y `datos.md`. Los números de P3 (84 = 82 + 2; 11 países con 10 a 13 ciudades) se calculan desde `data/clean/` y `outputs/`. La IA tomó 3 decisiones de redacción: (1) tradujo las etiquetas de OSM de la tabla 4 (forest/wood → bosques, nature_reserve → reservas naturales, scrub/heath → matorral, grassland → pastizales, allotments → huertos, sidewalk → veredas, pedestrian → calles peatonales); (2) quitó "plazas" de la página porque no figura entre las etiquetas de la tabla 4; (3) quitó una explicación propia y sin cálculo sobre por qué el puesto es inestable. Agregó la cita de la documentación con su DOI (p. 1) | DOI y cita comprobados en la p. 1 del PDF después de escribirlos (la IA los había escrito antes de volver a abrir el PDF). `-9997` y `-9998` contados en el CSV crudo: 0. Página regenerada y revisada en el navegador |
 | 2026-12-18 | Mover el PDF de documentación a `data/documentacion/` y actualizar referencias | Movido (267 450 bytes). Referencias actualizadas en `datos.md` y `memory.md`. El README solo tenía la URL web: se agregó la ruta de la copia local y la carpeta en la estructura. La página no menciona la ruta del PDF (solo su DOI), así que no hubo que regenerarla | Búsqueda de la ruta anterior en todo el proyecto: 0 coincidencias |
+| 2026-12-18 | Actualizar README (edición e insumos, URL de la página y del repositorio, nota sobre datos adaptados, limitaciones) y marcar como verificado el criterio de la URL pública | Aplicado tal como se pidió. La cifra de ciudades sin dato de acceso (4 262 de 13 135, 32,4 %) se calculó desde `data/clean/ciudades.csv`. El criterio de la URL pública se marcó como cumplido en `especificacion.md` y aquí | La comprobación de la URL pública la hizo la persona usuaria en una ventana de incógnito el 18/12/2026; la IA no abrió la URL |
+| 2026-12-18 | Actualizar las líneas desactualizadas de `memory.md` y `especificacion.md` | Estado actual (5 etapas completadas, URL publicada, repositorio Git con remoto), estructura de carpetas, nota de publicación, próximo paso y el otro criterio de Publicar en `especificacion.md`. La IA no afirma que la persona usuaria revisara explícitamente la página; registra que la publicó | `git status` y `git remote -v` en la carpeta local (solo lectura): 1 commit, remoto en GitHub, 3 archivos modificados sin subir |
+| 2026-12-18 | Verificación externa de las cifras de la página (según lo informó la persona usuaria) | La persona usuaria comprobó las cifras de la página publicada contra el CSV original, con apoyo de Claude en una conversación de chat aparte, distinta de Claude Code; todas coincidieron. También revisó la página publicada. Se anotó en el criterio "La página solo muestra lo generado en `outputs/`" de `especificacion.md` y en la tabla de comprobaciones de este archivo | Verificación independiente hecha por la persona usuaria fuera de este proyecto; Claude Code no tiene acceso a esa conversación |
